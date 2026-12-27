@@ -11,9 +11,32 @@ const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--f
 const amiri = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-amiri", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(invitation.meta.url),
   title: invitation.meta.title,
   description: invitation.meta.description,
-  openGraph: { title: invitation.meta.title, description: invitation.meta.description, type: "website" },
+  openGraph: {
+    title: invitation.meta.title,
+    description: invitation.meta.description,
+    url: invitation.meta.url,
+    siteName: invitation.meta.siteName,
+    type: "website",
+    locale: "en_PK",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: invitation.meta.ogImageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: invitation.meta.title,
+    description: invitation.meta.description,
+    images: ["/og-image.jpg"],
+  },
 };
 
 export const viewport: Viewport = {

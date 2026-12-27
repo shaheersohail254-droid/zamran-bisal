@@ -64,7 +64,7 @@ export interface InvitationConfig {
     hadith: boolean;
     whatsappWishes: boolean;
   };
-  meta: { title: string; description: string; siteName: string };
+  meta: { title: string; description: string; siteName: string; url: string; ogImageAlt: string };
   couple: { groom: Person; bride: Person; monogram: string; hashtag: string };
   hero: {
     bismillah: string;
@@ -137,9 +137,12 @@ export const invitation: InvitationConfig = {
   },
 
   meta: {
-    title: "Zamran & Bisal · Barat Invitation",
-    description: "With the blessings of Allah, you are warmly invited to the Barat of Zamran Nazir Khan & Bisal Mazaz in Islamabad.",
-    siteName: "Zamran & Bisal",
+    title: "Bisal & Zamran · Barat Invitation",
+    description:
+      "Friday, 29 January 2027 · 7:00 PM | Bukhara Royale, Islamabad Expressway, Islamabad. Mrs. Sardar Mazaz Ashraf cordially requests your presence and prayers.",
+    siteName: "Bisal & Zamran",
+    url: "https://zamran-bisal.vercel.app",
+    ogImageAlt: "Barat Invitation for Bisal with Zamran — Friday, 29 January 2027 at Bukhara Royale, Islamabad",
   },
 
   couple: {
