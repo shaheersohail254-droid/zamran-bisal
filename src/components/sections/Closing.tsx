@@ -64,21 +64,23 @@ export default function Closing() {
           <p data-reveal className="body-copy mx-auto mt-6 max-w-xl text-center">
             {contact.body}
           </p>
-          <div className={`mx-auto mt-10 grid gap-6 ${contact.hosts.length === 1 ? "max-w-sm" : "max-w-3xl sm:grid-cols-2"}`}>
+          <div className={`mx-auto mt-10 grid gap-6 ${contact.hosts.length === 1 ? "max-w-md" : "max-w-3xl sm:grid-cols-2"}`}>
             {contact.hosts.map((host) => (
-              <div key={host.phone} data-reveal>
-                  <TiltCard className="stationery flex flex-col items-center justify-between px-6 pb-8 pt-9 text-center" intensity={5}>
-                    <div>
-                      <p className="eyebrow">{host.relation}</p>
-                      <p className="mx-auto mt-2 max-w-[16rem] text-balance font-display text-[1.55rem] font-semibold leading-snug text-burgundy sm:text-[1.68rem]">
-                        {host.name}
-                      </p>
-                    </div>
+              <div key={host.name} data-reveal>
+                <TiltCard className={`stationery flex flex-col items-center px-6 text-center ${host.phone ? "justify-between pb-8 pt-9" : "justify-center py-9"}`} intensity={5}>
+                  <div>
+                    <p className="eyebrow">{host.relation}</p>
+                    <p className={`mx-auto mt-2 text-balance font-display text-[1.55rem] font-semibold leading-snug text-burgundy sm:text-[1.68rem] ${contact.hosts.length === 1 ? "" : "max-w-[16rem]"}`}>
+                      {host.name}
+                    </p>
+                  </div>
+                  {host.phone && (
                     <a className="btn btn-line mt-5 !tracking-[0.1em]" href={telUrl(host.phone)}>
                       <PhoneIcon className="h-5 w-5" />
                       {host.phone}
                     </a>
-                  </TiltCard>
+                  )}
+                </TiltCard>
               </div>
             ))}
           </div>

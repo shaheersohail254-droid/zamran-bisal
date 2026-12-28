@@ -17,7 +17,6 @@ import Closing from "./sections/Closing";
 import Countdown from "./sections/Countdown";
 import Events from "./sections/Events";
 import Footer from "./sections/Footer";
-import Hadith from "./sections/Hadith";
 import Hero from "./sections/Hero";
 import Programme from "./sections/Programme";
 import Venue from "./sections/Venue";
@@ -91,7 +90,6 @@ export default function Invitation() {
         <Hero entered={entered} />
         <Ayah />
         <Events />
-        {features.hadith && <Hadith />}
         <Programme />
         {features.countdown && <Countdown />}
         <Venue />

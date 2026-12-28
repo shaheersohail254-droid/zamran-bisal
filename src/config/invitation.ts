@@ -23,8 +23,8 @@ export interface Person {
 export interface Host {
   name: string;
   relation: string;
-  /** International format, digits and leading "+" only */
-  phone: string;
+  /** Optional international format, digits and leading "+" only */
+  phone?: string;
 }
 
 export interface EventInfo {
@@ -61,7 +61,6 @@ export interface InvitationConfig {
     dust: boolean;
     smoothScroll: boolean;
     countdown: boolean;
-    hadith: boolean;
     whatsappWishes: boolean;
   };
   meta: { title: string; description: string; siteName: string; url: string; ogImageAlt: string };
@@ -76,7 +75,6 @@ export interface InvitationConfig {
   };
   portal: { eyebrow: string; cta: string };
   ayah: { arabic: string; translation: string; reference: string; eyebrow: string };
-  hadith: { eyebrow: string; arabic: string; translation: string; reference: string };
   events: { eyebrow: string; heading: string; items: EventInfo[] };
   programme: { eyebrow: string; heading: string; items: ProgrammeItem[] };
   countdown: { eyebrow: string; heading: string; target: string; labels: [string, string, string, string]; arrivedText: string };
@@ -132,7 +130,6 @@ export const invitation: InvitationConfig = {
     dust: true,
     smoothScroll: true,
     countdown: true,
-    hadith: true,
     whatsappWishes: true,
   },
 
@@ -149,7 +146,7 @@ export const invitation: InvitationConfig = {
     groom: {
       first: "Zamran",
       full: "Zamran Nazir Khan",
-      parentage: "Son of Mrs. & Late Sardar Nazir Khan",
+      parentage: "Son of Mrs. & Sardar Muhammad Nazir Khan",
     },
     bride: {
       first: "Bisal",
@@ -177,13 +174,6 @@ export const invitation: InvitationConfig = {
     translation:
       "And among His signs is that He created for you mates from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.",
     reference: "Qur’an 30:21",
-  },
-
-  hadith: {
-    eyebrow: "Prophetic Tradition",
-    arabic: "لَمْ نَرَ لِلْمُتَحَابَّيْنِ مِثْلَ النِّكَاحِ",
-    translation: "There is nothing like marriage for two who love one another.",
-    reference: "Sunan Ibn Majah 1847 · Graded Hasan",
   },
 
   events: {
@@ -246,10 +236,9 @@ export const invitation: InvitationConfig = {
     contact: {
       eyebrow: "Looking forward",
       heading: "With warmth & duas",
-      body: "Your presence and prayers mean the world to our families. For directions or assistance on the evening, please reach out.",
+      body: "Your presence and prayers mean the world to our families as we gather to celebrate this blessed evening.",
       hosts: [
-        // Replace placeholder number below with the real contact number
-        { name: "Mrs. Sardar Mazaz Ashraf", relation: "Host · Bride’s Family", phone: "+923000000001" },
+        { name: "Mrs. Sardar Mazaz Ashraf", relation: "Host · Bride’s Family" },
       ],
     },
     wishes: {
@@ -277,11 +266,11 @@ export const invitation: InvitationConfig = {
     portalGarden: gardenImg,
   },
 
-  // Replace public/audio/nasheed-ambient.mp3 with any preferred nasheed MP3 anytime
+  // Background audio (trimmed from 03:10, loudness-normalized)
   audio: {
-    src: "/audio/nasheed-ambient.mp3",
-    volume: 0.45,
-    fadeSeconds: 3,
+    src: "/audio/bismillah-bg.mp3",
+    volume: 0.55,
+    fadeSeconds: 2.5,
     labelOn: "Nasheed",
     labelOff: "Muted",
   },
