@@ -61,7 +61,6 @@ export interface InvitationConfig {
     dust: boolean;
     smoothScroll: boolean;
     countdown: boolean;
-    whatsappWishes: boolean;
   };
   meta: { title: string; description: string; siteName: string; url: string; ogImageAlt: string };
   couple: { groom: Person; bride: Person; monogram: string; hashtag: string };
@@ -94,18 +93,6 @@ export interface InvitationConfig {
   closing: {
     dua: { eyebrow: string; arabic: string; translation: string; reference: string };
     contact: { eyebrow: string; heading: string; body: string; hosts: Host[] };
-    wishes: {
-      eyebrow: string;
-      heading: string;
-      body: string;
-      /** WhatsApp number that receives wishes / RSVPs (digits only, with country code) */
-      whatsappNumber: string;
-      namePlaceholder: string;
-      messagePlaceholder: string;
-      quickWishes: string[];
-      rsvpOptions: { value: string; label: string }[];
-      submitLabel: string;
-    };
     footerNote: string;
   };
   images: {
@@ -130,7 +117,6 @@ export const invitation: InvitationConfig = {
     dust: true,
     smoothScroll: true,
     countdown: true,
-    whatsappWishes: true,
   },
 
   meta: {
@@ -238,20 +224,8 @@ export const invitation: InvitationConfig = {
       heading: "With warmth & duas",
       body: "Your presence and prayers mean the world to our families as we gather to celebrate this blessed evening.",
       hosts: [
-        { name: "Mrs. Sardar Mazaz Ashraf", relation: "Host · Bride’s Family" },
+        { name: "Ashir Ali Mazaz", relation: "RSVP", phone: "03181983422" },
       ],
-    },
-    wishes: {
-      eyebrow: "Wishes & prayers",
-      heading: "Send Your Duas",
-      body: "Share a heartfelt prayer for Zamran & Bisal — it opens straight in WhatsApp.",
-      // Replace with the family WhatsApp number (country code + digits, no + or spaces)
-      whatsappNumber: "923000000001",
-      namePlaceholder: "Your name",
-      messagePlaceholder: "Write a prayer or wish for Zamran & Bisal…",
-      quickWishes: ["Barakallahu lakuma", "May Allah unite you in goodness", "Mabrook! Wishing you a lifetime of barakah"],
-      rsvpOptions: [{ value: "Sending duas for Zamran & Bisal.", label: "Sending duas" }],
-      submitLabel: "Send on WhatsApp",
     },
     footerNote: "Remember us in your prayers",
   },
@@ -317,4 +291,3 @@ export function googleCalendarUrl(event: EventInfo, details: string, timeZone: s
 
 export const googleMapsUrl = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 export const telUrl = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
-export const whatsappUrl = (number: string, text: string) => `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;

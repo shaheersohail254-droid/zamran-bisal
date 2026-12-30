@@ -1,27 +1,14 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 
-import { invitation, telUrl, whatsappUrl } from "@/config/invitation";
+import { invitation, telUrl } from "@/config/invitation";
 
-import { Ornament, PhoneIcon, WhatsappIcon } from "../icons";
+import { Ornament, PhoneIcon } from "../icons";
 import SectionHeading from "../SectionHeading";
 import TiltCard from "../TiltCard";
 
 export default function Closing() {
-  const { closing, couple, features, images } = invitation;
-  const { dua, contact, wishes } = closing;
-
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState(wishes.quickWishes[0] ?? "");
-  const [rsvp, setRsvp] = useState(wishes.rsvpOptions[0]?.value ?? "");
-
-  const send = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = [rsvp, message.trim(), name.trim() && `— ${name.trim()}`].filter(Boolean).join("\n\n");
-    window.open(whatsappUrl(wishes.whatsappNumber, `${couple.hashtag}\n\n${text}`), "_blank", "noopener,noreferrer");
-  };
+  const { closing, images } = invitation;
+  const { dua, contact } = closing;
 
   return (
     <>
@@ -57,8 +44,8 @@ export default function Closing() {
         </div>
       </section>
 
-      {/* Looking forward / hosts */}
-      <section className="py-12 sm:py-16">
+      {/* Looking forward / RSVP */}
+      <section className="pb-16 pt-12 sm:pb-24 sm:pt-16">
         <div className="wrap">
           <SectionHeading eyebrow={contact.eyebrow} heading={contact.heading} />
           <p data-reveal className="body-copy mx-auto mt-6 max-w-xl text-center">
@@ -86,71 +73,6 @@ export default function Closing() {
           </div>
         </div>
       </section>
-
-      {/* WhatsApp wishes / RSVP */}
-      {features.whatsappWishes && (
-        <section className="py-16 sm:py-24">
-          <div className="wrap">
-            <SectionHeading eyebrow={wishes.eyebrow} heading={wishes.heading} />
-            <p data-reveal className="body-copy mx-auto mt-6 max-w-xl text-center">
-              {wishes.body}
-            </p>
-            <div data-reveal className="mx-auto mt-10 max-w-2xl">
-              <form onSubmit={send} className="stationery space-y-6 px-6 pb-9 pt-11 sm:px-10">
-                {wishes.rsvpOptions.length > 1 && (
-                  <fieldset>
-                    <legend className="eyebrow mb-3 !text-burgundy">Will you join us?</legend>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      {wishes.rsvpOptions.map((o) => (
-                        <label
-                          key={o.value}
-                          className={`flex cursor-pointer items-center justify-center rounded-full border-[1.5px] px-4 py-3 text-center font-sans text-[0.78rem] font-bold uppercase tracking-[0.14em] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-bright ${
-                            rsvp === o.value ? "border-burgundy bg-burgundy text-cream" : "border-burgundy/60 bg-cream/80 text-burgundy hover:bg-burgundy/10"
-                          }`}
-                        >
-                          <input type="radio" name="rsvp" value={o.value} checked={rsvp === o.value} onChange={() => setRsvp(o.value)} className="sr-only" />
-                          {o.label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                )}
-
-                <div>
-                  <label htmlFor="guest-name" className="eyebrow mb-2 block !text-burgundy">
-                    Your name
-                  </label>
-                  <input id="guest-name" className="field" value={name} onChange={(e) => setName(e.target.value)} placeholder={wishes.namePlaceholder} autoComplete="name" />
-                </div>
-
-                <div>
-                  <label htmlFor="guest-message" className="eyebrow mb-2 block !text-burgundy">
-                    Your wishes
-                  </label>
-                  <div className="mb-3 flex flex-wrap gap-2">
-                    {wishes.quickWishes.map((q) => (
-                      <button
-                        key={q}
-                        type="button"
-                        onClick={() => setMessage(q)}
-                        className="rounded-full border border-gold bg-cream/90 px-3.5 py-1.5 font-display text-[1.02rem] font-semibold italic text-burgundy transition-colors hover:bg-gold-bright/30"
-                      >
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                  <textarea id="guest-message" className="field min-h-32 resize-y" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={wishes.messagePlaceholder} />
-                </div>
-
-                <button type="submit" className="btn btn-solid w-full">
-                  <WhatsappIcon className="h-5 w-5" />
-                  {wishes.submitLabel}
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

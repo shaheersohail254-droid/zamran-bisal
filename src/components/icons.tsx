@@ -87,15 +87,6 @@ export function PhoneIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function WhatsappIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M5 27l1.8-6A11.5 11.5 0 1 1 11 25.2z" />
-      <path d="M12 11c0 5 4 9 9 9l1.5-2-3-1.5-1.2 1.2a6 6 0 0 1-3-3l1.2-1.2L16 11z" />
-    </svg>
-  );
-}
-
 /** Hairline ornament: gold rule with centred diamond */
 export function Ornament({ className = "" }: { className?: string }) {
   return (
